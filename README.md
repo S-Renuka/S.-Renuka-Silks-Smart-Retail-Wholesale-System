@@ -1,0 +1,2 @@
+# S.-Renuka-Silks-Smart-Retail-Wholesale-System
+A S. Renuka Silks Smart Retail &amp; Wholesale System is a digital management system designed for textile businesses like Renuka Silks to handle sales, inventory, billing, and customer data efficiently.  It integrates retail and wholesale operations—tracking stock, managing orders, and generating reports in real time to improve business productivity.
