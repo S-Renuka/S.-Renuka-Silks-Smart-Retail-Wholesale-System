@@ -1,0 +1,17 @@
+<!-- ADMIN NAV PARTIAL -->
+<div class="a-side">
+  <div class="a-brand">
+    <h2><img src="/static/logo.png" alt="Logo" style="height:44px;width:auto;vertical-align:middle;margin-right:6px;"> Renuka Silks</h2>
+    <p>Admin Dashboard</p>
+  </div>
+  <nav class="a-nav">
+    <a href="/admin" class="a-link {% if request.endpoint=='admin_dash' %}on{% endif %}"><span>📊</span> Dashboard</a>
+    <a href="/admin/products" class="a-link {% if 'product' in request.endpoint %}on{% endif %}"><span>🥻</span> Products</a>
+    <a href="/admin/orders" class="a-link {% if 'order' in request.endpoint %}on{% endif %}"><span>📦</span> Orders</a>
+    <a href="/admin/customers" class="a-link {% if request.endpoint=='admin_customers' %}on{% endif %}"><span>👥</span> Customers</a>
+    <a href="/admin/discounts" class="a-link {% if request.endpoint=='admin_discounts' %}on{% endif %}"><span>🏷️</span> Discounts</a>
+    <a href="/admin/payments" class="a-link {% if request.endpoint=='admin_payments' %}on{% endif %}"><span>💳</span> Payments</a>
+    <a href="/admin/reports" class="a-link {% if request.endpoint=='admin_reports' %}on{% endif %}"><span>📈</span> Reports</a>
+    <a href="/admin/logout" class="a-link" style="margin-top:2rem;color:rgba(255,100,100,.7)"><span>🚪</span> Logout</a>
+  </nav>
+</div>

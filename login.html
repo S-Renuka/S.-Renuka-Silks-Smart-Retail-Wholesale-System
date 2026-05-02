@@ -2,77 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Login — S. Renuka Silks</title>
+<title>Admin Login — S. Renuka Silks</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/css/style.css">
-<style>
-  .login-standalone-header {
-    background: var(--navy, #1a1a3e);
-    padding: 1.1rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .7rem;
-  }
-  .login-standalone-header .brand-icon { font-size: 1.6rem; }
-  .login-standalone-header .brand-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    color: #fff;
-    font-weight: 700;
-    letter-spacing: .02em;
-  }
-  .login-standalone-header .brand-name span { color: var(--gold, #c9a84c); }
-  .login-standalone-header .brand-sub {
-    font-size: .72rem;
-    color: rgba(255,255,255,.55);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    margin-top: 1px;
-  }
-</style>
 </head>
 <body>
 
-<!-- Standalone brand header — no nav links, no home access -->
-<div class="login-standalone-header">
-  <img src="/static/logo.png" alt="S. Renuka Silks Logo" style="height:48px;width:auto;object-fit:contain;">
-  <div>
-    <div class="brand-name">S. <span>Renuka</span> Silks</div>
-    <div class="brand-sub">Premium Silk Collections</div>
-  </div>
-</div>
+<div class="form-page" style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 50%,var(--blue) 100%)">
+  <div class="form-box" style="border:1px solid rgba(79,195,247,.15)">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="margin-bottom:.5rem"><img src="/static/logo.png" alt="S. Renuka Silks Logo" style="height:72px;width:auto;object-fit:contain;"></div>
+      <h2 style="font-size:1.8rem">Admin Login</h2>
+      <p class="sub">S. Renuka Silks — Admin Panel</p>
+    </div>
 
-<!-- Flash messages -->
-<div class="flashes">
-  {% with messages=get_flashed_messages(with_categories=true) %}
-    {% for cat,msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
-  {% endwith %}
-</div>
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% for cat,msg in messages %}<div class="flash {{ cat }}" style="margin-bottom:1rem">{{ msg }}</div>{% endfor %}
+    {% endwith %}
 
-<div class="form-page">
-  <div class="form-box">
-    <h2>Welcome Back 👋</h2>
-    <p class="sub">Login to your S. Renuka Silks account</p>
-
-    <form method="POST" action="/login">
-      <div class="fg">
-        <label class="fl">Email Address</label>
-        <input type="email" name="email" class="fi" placeholder="your@email.com" required>
-      </div>
-      <div class="fg">
-        <label class="fl">Password</label>
-        <input type="password" name="pwd" class="fi" placeholder="Enter your password" required>
-      </div>
-      <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;margin-top:.5rem">Login →</button>
+    <form method="POST" action="/admin/login">
+      <div class="fg"><label class="fl">Username</label><input type="text" name="username" class="fi" placeholder="admin" required></div>
+      <div class="fg"><label class="fl">Password</label><input type="password" name="pwd" class="fi" placeholder="Enter admin password" required></div>
+      <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;margin-top:.5rem">Login to Admin Panel →</button>
     </form>
 
-    <div class="form-link">
-      Don't have an account? <a href="/register">Register here</a>
-    </div>
-    <div class="form-link" style="margin-top:.5rem">
-      <a href="/admin/login" style="color:var(--text3);font-size:.78rem">Admin Login →</a>
-    </div>
+    <div class="form-link"><a href="/">← Back to Shop</a></div>
   </div>
 </div>
 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="al">
+{% include 'admin/_aside.html' %}
+<div class="a-main">
+  <div class="a-topbar">
+    <h1>📊 Dashboard</h1>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <span style="font-size:.82rem;color:var(--text3)">Welcome, Admin</span>
+      <a href="/" class="nb nb-ghost" style="font-size:.78rem;padding:6px 14px">View Shop →</a>
+    </div>
+  </div>
+  <div class="a-cont">
+
+    <!-- Stat Cards -->
+    <div class="stat-grid">
+      <div class="scard"><div class="s-icon ic-b">📦</div><span class="s-num">{{ stats.orders }}</span><span class="s-lbl">Total Orders</span></div>
+      <div class="scard"><div class="s-icon ic-y">💰</div><span class="s-num">₹{{ stats.revenue|int }}</span><span class="s-lbl">Total Revenue</span></div>
+      <div class="scard"><div class="s-icon ic-g">👥</div><span class="s-num">{{ stats.customers }}</span><span class="s-lbl">Customers</span></div>
+      <div class="scard"><div class="s-icon ic-gr">🥻</div><span class="s-num">{{ stats.products }}</span><span class="s-lbl">Products</span></div>
+      <div class="scard"><div class="s-icon ic-b">📋</div><span class="s-num">{{ stats.placed }}</span><span class="s-lbl">Placed Orders</span></div>
+      <div class="scard"><div class="s-icon ic-b">🚚</div><span class="s-num">{{ stats.shipped }}</span><span class="s-lbl">Shipped</span></div>
+      <div class="scard"><div class="s-icon ic-gr">✅</div><span class="s-num">{{ stats.delivered }}</span><span class="s-lbl">Delivered</span></div>
+      <div class="scard">
+        <div class="s-icon ic-y">📊</div>
+        <span class="s-num" style="font-size:1rem">R: ₹{{ retail|int }}<br>W: ₹{{ whole|int }}</span>
+        <span class="s-lbl">Retail vs Wholesale</span>
+      </div>
+    </div>
+
+    <!-- Low Stock Alerts -->
+    {% if low %}
+    <div style="margin-bottom:2rem">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:1rem">⚠️ Low Stock Alerts</h3>
+      {% for p in low %}
+      <div class="alert-box">
+        <span style="font-size:1.2rem">⚠️</span>
+        <span><strong>{{ p.name }}</strong> — Only <strong>{{ p.stock }}</strong> pieces left</span>
+        <a href="/admin/product/edit/{{ p.id }}" class="ab2 ed" style="margin-left:auto">Update Stock</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Recent Orders -->
+    <div class="atbl-card">
+      <div class="atbl-hd">
+        <h3>Recent Orders</h3>
+        <a href="/admin/orders" class="nb nb-solid" style="font-size:.78rem;padding:7px 14px">View All</a>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="atbl">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in recent %}
+            <tr>
+              <td><strong>#{{ o.id }}</strong></td>
+              <td>{{ o.un }}</td>
+              <td><strong>₹{{ o.total|int }}</strong></td>
+              <td>{{ o.payment|upper }}</td>
+              <td><span class="st-badge st-{{ o.status }}">{{ o.status|upper }}</span></td>
+              <td>{{ o.created_at[:10] }}</td>
+              <td><a href="/admin/order/{{ o.id }}" class="ab2 vw">View</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

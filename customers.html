@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Customers — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="al">
+{% include 'admin/_aside.html' %}
+<div class="a-main">
+  <div class="a-topbar"><h1>👥 Customers</h1></div>
+  <div class="a-cont">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem">
+      <div class="scard">
+        <div class="s-icon ic-b">🛍️</div>
+        <span class="s-num">{{ cs|selectattr('user_type','eq','retail')|list|length }}</span>
+        <span class="s-lbl">Retail Customers</span>
+      </div>
+      <div class="scard">
+        <div class="s-icon ic-y">🏪</div>
+        <span class="s-num">{{ cs|selectattr('user_type','eq','wholesale')|list|length }}</span>
+        <span class="s-lbl">Wholesale Buyers</span>
+      </div>
+    </div>
+
+    <div class="atbl-card">
+      <div class="atbl-hd"><h3>All Customers ({{ cs|length }})</h3></div>
+      <div style="overflow-x:auto">
+        <table class="atbl">
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Type</th><th>Shop Name</th><th>GST</th><th>Joined</th></tr>
+          </thead>
+          <tbody>
+            {% for c in cs %}
+            <tr>
+              <td>{{ c.id }}</td>
+              <td><strong>{{ c.name }}</strong></td>
+              <td style="font-size:.82rem">{{ c.email }}</td>
+              <td style="font-size:.82rem">{{ c.phone or '—' }}</td>
+              <td>
+                <span style="padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;
+                  background:{% if c.user_type=='wholesale' %}#FFF8E1{% else %}var(--sky4){% endif %};
+                  color:{% if c.user_type=='wholesale' %}#F9A825{% else %}var(--blue){% endif %}">
+                  {{ c.user_type|capitalize }}
+                </span>
+              </td>
+              <td style="font-size:.82rem">{{ c.shop_name or '—' }}</td>
+              <td style="font-size:.78rem;color:var(--text3)">{{ c.gst_no or '—' }}</td>
+              <td style="font-size:.78rem;color:var(--text3)">{{ c.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

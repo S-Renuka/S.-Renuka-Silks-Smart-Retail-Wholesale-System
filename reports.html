@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Reports — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="al">
+{% include 'admin/_aside.html' %}
+<div class="a-main">
+  <div class="a-topbar"><h1>📈 Reports & Analytics</h1></div>
+  <div class="a-cont">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+      <!-- Monthly Revenue -->
+      <div class="atbl-card">
+        <div class="atbl-hd"><h3>📅 Monthly Revenue</h3></div>
+        <table class="atbl">
+          <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th><th>Bar</th></tr></thead>
+          <tbody>
+            {% set max_rev = monthly|map(attribute='rev')|max if monthly else 1 %}
+            {% for m in monthly %}
+            <tr>
+              <td><strong>{{ m.mo }}</strong></td>
+              <td>{{ m.cnt }}</td>
+              <td><strong>₹{{ m.rev|int }}</strong></td>
+              <td style="width:120px">
+                <div style="background:var(--gray2);border-radius:4px;height:8px;overflow:hidden">
+                  <div style="background:linear-gradient(90deg,var(--blue3),var(--sky));height:100%;width:{{ ((m.rev/max_rev)*100)|int }}%;border-radius:4px;transition:width .5s"></div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if not monthly %}<div style="text-align:center;padding:2rem;color:var(--text3)">No data yet.</div>{% endif %}
+      </div>
+
+      <!-- Top Products -->
+      <div class="atbl-card">
+        <div class="atbl-hd"><h3>🏆 Top Selling Products</h3></div>
+        <table class="atbl">
+          <thead><tr><th>Rank</th><th>Product</th><th>Sold</th><th>Bar</th></tr></thead>
+          <tbody>
+            {% set max_sold = top|map(attribute='sold')|max if top else 1 %}
+            {% for t in top %}
+            <tr>
+              <td>
+                <span style="font-weight:800;color:{% if loop.index==1 %}var(--gold){% elif loop.index==2 %}var(--text3){% elif loop.index==3 %}#CD7F32{% else %}var(--text3){% endif %}">
+                  #{{ loop.index }}
+                </span>
+              </td>
+              <td style="font-size:.86rem"><strong>{{ t.name }}</strong></td>
+              <td><strong>{{ t.sold }}</strong> pcs</td>
+              <td style="width:100px">
+                <div style="background:var(--gray2);border-radius:4px;height:8px;overflow:hidden">
+                  <div style="background:linear-gradient(90deg,var(--gold2),var(--gold));height:100%;width:{{ ((t.sold/max_sold)*100)|int }}%;border-radius:4px"></div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if not top %}<div style="text-align:center;padding:2rem;color:var(--text3)">No sales data yet.</div>{% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

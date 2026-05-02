@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{% if p %}Edit{% else %}Add{% endif %} Product — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="al">
+{% include 'admin/_aside.html' %}
+<div class="a-main">
+  <div class="a-topbar">
+    <h1>{% if p %}✏️ Edit Product{% else %}➕ Add New Product{% endif %}</h1>
+    <a href="/admin/products" class="nb nb-ghost" style="font-size:.78rem;padding:7px 14px">← Back</a>
+  </div>
+  <div class="a-cont">
+    <div style="background:var(--white);border-radius:var(--r2);padding:2rem;border:1px solid var(--gray2);box-shadow:var(--sh);max-width:900px">
+      <form method="POST">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="fg" style="grid-column:1/-1">
+            <label class="fl">Product Name *</label>
+            <input type="text" name="name" class="fi" value="{{ p.name if p else '' }}" placeholder="e.g. Kanjivaram Gold Zari Saree" required>
+          </div>
+          <div class="fg" style="grid-column:1/-1">
+            <label class="fl">Description</label>
+            <textarea name="desc" class="fta" placeholder="Describe the saree...">{{ p.description if p else '' }}</textarea>
+          </div>
+          <div class="fg">
+            <label class="fl">Category *</label>
+            <select name="cat" class="fsel2" required>
+              <option value="">Select Category</option>
+              {% for c in cats %}
+              <option value="{{ c.id }}" {% if p and p.category_id==c.id %}selected{% endif %}>{{ c.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl">Fabric</label>
+            <input type="text" name="fabric" class="fi" value="{{ p.fabric if p else '' }}" placeholder="e.g. Silk, Silk Cotton">
+          </div>
+          <div class="fg">
+            <label class="fl">Color</label>
+            <input type="text" name="color" class="fi" value="{{ p.color if p else '' }}" placeholder="e.g. Red, Blue, Green">
+          </div>
+          <div class="fg">
+            <label class="fl">Design</label>
+            <input type="text" name="design" class="fi" value="{{ p.design if p else '' }}" placeholder="e.g. Floral, Traditional, Temple">
+          </div>
+          <div class="fg">
+            <label class="fl">Retail Price (₹) *</label>
+            <input type="number" name="rp" class="fi" value="{{ p.retail_price if p else '' }}" placeholder="8500" step="0.01" required>
+          </div>
+          <div class="fg">
+            <label class="fl">Wholesale Price (₹) *</label>
+            <input type="number" name="wp" class="fi" value="{{ p.wholesale_price if p else '' }}" placeholder="7000" step="0.01" required>
+          </div>
+          <div class="fg">
+            <label class="fl">Minimum Quantity</label>
+            <input type="number" name="mq" class="fi" value="{{ p.min_qty if p else 1 }}" min="1">
+          </div>
+          <div class="fg">
+            <label class="fl">Stock Quantity *</label>
+            <input type="number" name="stock" class="fi" value="{{ p.stock if p else '' }}" placeholder="25" required>
+          </div>
+          <div class="fg">
+            <label class="fl">Delivery Days</label>
+            <input type="number" name="dd" class="fi" value="{{ p.delivery_days if p else 5 }}" min="1">
+          </div>
+          <div class="fg">
+            <label class="fl">Discount (%)</label>
+            <input type="number" name="disc" class="fi" value="{{ p.discount if p else 0 }}" min="0" max="80" step="0.5">
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem">
+          <button type="submit" class="btn btn-p">{% if p %}💾 Update Product{% else %}➕ Add Product{% endif %}</button>
+          <a href="/admin/products" class="btn btn-o">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

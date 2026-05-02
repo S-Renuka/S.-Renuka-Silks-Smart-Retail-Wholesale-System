@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Payments — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="al">
+{% include 'admin/_aside.html' %}
+<div class="a-main">
+  <div class="a-topbar"><h1>💳 Payment & Transaction Details</h1></div>
+  <div class="a-cont">
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2rem">
+      <div class="scard">
+        <div class="s-icon ic-y">💰</div>
+        <span class="s-num">₹{{ ps|sum(attribute='total')|int }}</span>
+        <span class="s-lbl">Total Revenue</span>
+      </div>
+      <div class="scard">
+        <div class="s-icon ic-b">📱</div>
+        <span class="s-num">{{ ps|selectattr('payment','eq','upi')|list|length }}</span>
+        <span class="s-lbl">UPI Orders</span>
+      </div>
+      <div class="scard">
+        <div class="s-icon ic-g">💳</div>
+        <span class="s-num">{{ ps|selectattr('payment','eq','card')|list|length }}</span>
+        <span class="s-lbl">Card Orders</span>
+      </div>
+      <div class="scard">
+        <div class="s-icon ic-gr">💵</div>
+        <span class="s-num">{{ ps|selectattr('payment','eq','cod')|list|length }}</span>
+        <span class="s-lbl">COD Orders</span>
+      </div>
+    </div>
+
+    <div class="atbl-card">
+      <div class="atbl-hd"><h3>All Transactions ({{ ps|length }})</h3></div>
+      <div style="overflow-x:auto">
+        <table class="atbl">
+          <thead>
+            <tr><th>Order #</th><th>Customer</th><th>Email</th><th>Amount</th><th>Method</th><th>Pay Status</th><th>Order Status</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {% for p in ps %}
+            <tr>
+              <td><strong>#{{ p.id }}</strong></td>
+              <td>{{ p.un }}</td>
+              <td style="font-size:.78rem;color:var(--text3)">{{ p.ue }}</td>
+              <td><strong>₹{{ p.total|int }}</strong></td>
+              <td>
+                <span style="background:var(--sky4);color:var(--blue);padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700">
+                  {{ p.payment|upper }}
+                </span>
+              </td>
+              <td>
+                <span style="padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;
+                  background:{% if p.pay_status=='paid' %}#E8F5E9{% else %}#FFF3E0{% endif %};
+                  color:{% if p.pay_status=='paid' %}#2E7D32{% else %}#E65100{% endif %}">
+                  {{ p.pay_status|upper }}
+                </span>
+              </td>
+              <td><span class="st-badge st-{{ p.status }}">{{ p.status|upper }}</span></td>
+              <td style="font-size:.78rem;color:var(--text3)">{{ p.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

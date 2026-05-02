@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Discounts — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="al">
+{% include 'admin/_aside.html' %}
+<div class="a-main">
+  <div class="a-topbar"><h1>🏷️ Discount Management</h1></div>
+  <div class="a-cont">
+
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% for cat,msg in messages %}<div class="flash {{ cat }}" style="margin-bottom:1rem">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start">
+      <div style="background:var(--white);border-radius:var(--r2);padding:1.8rem;border:1px solid var(--gray2);box-shadow:var(--sh)">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:1.3rem">+ Create Discount Code</h3>
+        <form method="POST" action="/admin/discounts">
+          <div class="fg"><label class="fl">Discount Code *</label><input type="text" name="code" class="fi" placeholder="e.g. SILK10" required style="text-transform:uppercase"></div>
+          <div class="fg"><label class="fl">Discount Percent (%) *</label><input type="number" name="pct" class="fi" placeholder="10" min="1" max="80" required></div>
+          <div class="fg"><label class="fl">Valid Till *</label><input type="date" name="till" class="fi" required></div>
+          <button type="submit" class="btn btn-p" style="width:100%;justify-content:center">Create Code</button>
+        </form>
+      </div>
+
+      <div class="atbl-card">
+        <div class="atbl-hd"><h3>All Discount Codes ({{ ds|length }})</h3></div>
+        <table class="atbl">
+          <thead><tr><th>Code</th><th>Discount</th><th>Valid Till</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for d in ds %}
+            <tr>
+              <td><strong style="font-size:1rem;color:var(--blue);letter-spacing:1px">{{ d.code }}</strong></td>
+              <td><span style="background:#E8F5E9;color:#2E7D32;padding:3px 12px;border-radius:50px;font-size:.82rem;font-weight:700">{{ d.percent|int }}% OFF</span></td>
+              <td style="font-size:.85rem">{{ d.valid_till }}</td>
+              <td>
+                <span style="padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;
+                  background:{% if d.active %}#E8F5E9{% else %}#FFEBEE{% endif %};
+                  color:{% if d.active %}#2E7D32{% else %}var(--danger){% endif %}">
+                  {% if d.active %}Active{% else %}Inactive{% endif %}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if not ds %}<div style="text-align:center;padding:2rem;color:var(--text3)">No discount codes yet.</div>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
