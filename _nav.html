@@ -1,0 +1,35 @@
+<!-- NAV PARTIAL - paste into each template -->
+<div class="topbar">🎉 Free Shipping on orders above ₹2000 &nbsp;|&nbsp; <b>Use code SILK10</b> for 10% off your first order!</div>
+<nav class="navbar">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <img src="/static/logo.png" alt="S. Renuka Silks Logo" style="height:48px;width:auto;object-fit:contain;">
+      <div class="brand-text">
+        <div class="brand-name">S. <span>Renuka</span> Silks</div>
+        <div class="brand-sub">Premium Silk Collections</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/products">Shop</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-acts">
+      {% if session.uid %}
+        <a href="/account" class="nb nb-ghost">👤 {{ session.uname.split()[0] }}</a>
+        <a href="/orders" class="nb nb-ghost">📦 Orders</a>
+        <a href="/cart" class="nb nb-cart">🛒 Cart <span class="cbadge">0</span></a>
+        <a href="/logout" class="nb nb-ghost">Logout</a>
+      {% else %}
+        <a href="/login" class="nb nb-ghost">Login</a>
+        <a href="/register" class="nb nb-solid">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<div class="flashes">
+  {% with messages=get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+</div>

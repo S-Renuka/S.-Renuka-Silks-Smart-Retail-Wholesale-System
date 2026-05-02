@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Account — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include '_customer_nav.html' %}
+
+<div class="ph">
+  <h1>👤 My Account</h1>
+  <div class="bc"><a href="/">Home</a> › <span>Account</span></div>
+</div>
+
+<section class="sec">
+  <div class="cont">
+    <div class="acc-grid">
+      <div class="acc-sidebar">
+        <div class="acc-avatar">👤</div>
+        <div class="acc-uname">{{ user.name }}</div>
+        <div class="acc-email">{{ user.email }}</div>
+        <div style="margin-top:.5rem;font-size:.72rem;background:rgba(79,195,247,.15);color:var(--sky3);padding:3px 10px;border-radius:50px;display:inline-block">
+          {{ user.user_type|capitalize }} Account
+        </div>
+        <div class="acc-nav">
+          <a href="/account" class="acc-link on">👤 Profile Details</a>
+          <a href="/orders" class="acc-link">📦 My Orders</a>
+          <a href="/products" class="acc-link">🛍️ Shop</a>
+          <a href="/logout" class="acc-link" style="margin-top:1rem;color:rgba(255,100,100,.7)">🚪 Logout</a>
+        </div>
+      </div>
+
+      <div>
+        <!-- Profile Details -->
+        <div class="acc-main" style="margin-bottom:1.5rem">
+          <h3>Profile Details</h3>
+          <form method="POST" action="/account">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem">
+              <div class="fg"><label class="fl">Full Name</label><input type="text" name="name" class="fi" value="{{ user.name }}" required></div>
+              <div class="fg"><label class="fl">Phone</label><input type="text" name="phone" class="fi" value="{{ user.phone or '' }}"></div>
+            </div>
+            <div class="fg"><label class="fl">Email</label><input type="email" class="fi" value="{{ user.email }}" disabled style="opacity:.6"></div>
+            {% if user.user_type=='wholesale' %}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.5rem">
+              <div class="fg"><label class="fl">Shop Name</label><input type="text" class="fi" value="{{ user.shop_name or '' }}" disabled style="opacity:.6"></div>
+              <div class="fg"><label class="fl">GST Number</label><input type="text" class="fi" value="{{ user.gst_no or '' }}" disabled style="opacity:.6"></div>
+            </div>
+            {% endif %}
+            <div style="margin-top:1rem"><button type="submit" class="btn btn-p">💾 Save Changes</button></div>
+          </form>
+        </div>
+
+        <!-- Saved Addresses -->
+        <div class="acc-main">
+          <h3>Saved Addresses</h3>
+          {% if addrs %}
+          {% for a in addrs %}
+          <div style="background:var(--gray);border-radius:var(--r);padding:1rem;margin-bottom:.8rem;border:1px solid var(--gray2)">
+            <div style="font-weight:700;color:var(--navy)">{{ a.line1 }}</div>
+            <div style="font-size:.82rem;color:var(--text3);margin-top:2px">{{ a.city }}, {{ a.state }} — {{ a.pincode }}</div>
+          </div>
+          {% endfor %}
+          {% else %}
+          <p style="color:var(--text3);font-size:.9rem">No saved addresses yet. Add one during checkout.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include '_footer.html' %}
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About Us — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include '_nav.html' %}
+
+<div class="ab-hero">
+  <div class="cont">
+    <div class="hero-badge" style="margin-bottom:1.5rem">Est. 1985 · Kanchipuram</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:var(--white)">About S. Renuka Silks</h1>
+    <p style="color:var(--sky3);margin-top:1rem;font-size:1rem;max-width:550px;margin-inline:auto;line-height:1.75">
+      For decades, we have been the trusted name for authentic silk sarees in Kanchipuram — serving retail customers and wholesale buyers alike with unmatched quality and craftsmanship.
+    </p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="cont">
+    <div class="ab-grid">
+      <div>
+        <div class="sec-tag">Our Story</div>
+        <h2 class="sec-title" style="text-align:left">Weaving Tradition Since 1985</h2>
+        <p style="color:var(--text2);font-size:.95rem;line-height:1.85;margin-bottom:1.2rem">
+          S. Renuka Silks was founded with a simple mission: to bring the finest authentic silk sarees from the looms of Kanchipuram to homes across India. What started as a small shop has grown into a trusted brand serving over 1,000 satisfied customers.
+        </p>
+        <p style="color:var(--text2);font-size:.95rem;line-height:1.85;margin-bottom:1.5rem">
+          Every saree in our collection is handpicked directly from master weavers. We offer both retail and wholesale options, ensuring competitive pricing without compromising on quality.
+        </p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/products" class="btn btn-p">Shop Now</a>
+          <a href="/contact" class="btn btn-o">Contact Us</a>
+        </div>
+      </div>
+      <div class="ab-visual">
+        <h3>Why Choose Us?</h3>
+        <div style="display:flex;flex-direction:column;gap:.8rem;text-align:left">
+          <div style="background:rgba(255,255,255,.1);border-radius:var(--r);padding:1rem;display:flex;gap:.8rem;align-items:flex-start">
+            <span style="font-size:1.4rem">✅</span>
+            <div><div style="font-weight:700;color:var(--white)">100% Pure Silk</div><div style="font-size:.8rem;color:var(--sky3);margin-top:2px">Every saree is certified authentic, no synthetic blends</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,.1);border-radius:var(--r);padding:1rem;display:flex;gap:.8rem;align-items:flex-start">
+            <span style="font-size:1.4rem">🤝</span>
+            <div><div style="font-weight:700;color:var(--white)">Direct from Weavers</div><div style="font-size:.8rem;color:var(--sky3);margin-top:2px">Sourced directly, best prices guaranteed</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,.1);border-radius:var(--r);padding:1rem;display:flex;gap:.8rem;align-items:flex-start">
+            <span style="font-size:1.4rem">🏪</span>
+            <div><div style="font-weight:700;color:var(--white)">Wholesale Available</div><div style="font-size:.8rem;color:var(--sky3);margin-top:2px">Special pricing for registered wholesale buyers</div></div>
+          </div>
+        </div>
+        <div class="ab-stats">
+          <div class="ab-stat"><div class="ab-num">500+</div><div class="ab-lbl">Designs</div></div>
+          <div class="ab-stat"><div class="ab-num">1000+</div><div class="ab-lbl">Customers</div></div>
+          <div class="ab-stat"><div class="ab-num">38+</div><div class="ab-lbl">Years</div></div>
+          <div class="ab-stat"><div class="ab-num">4.9⭐</div><div class="ab-lbl">Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">What We Offer</div>
+      <h2 class="sec-title">Our Silk Collections</h2>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card"><span class="cat-icon">🌺</span><span class="cat-name">Kanjivaram Silk</span></div>
+      <div class="cat-card"><span class="cat-icon">✨</span><span class="cat-name">Banarasi Silk</span></div>
+      <div class="cat-card"><span class="cat-icon">🌸</span><span class="cat-name">Mysore Silk</span></div>
+      <div class="cat-card"><span class="cat-icon">🎋</span><span class="cat-name">Chanderi Silk</span></div>
+      <div class="cat-card"><span class="cat-icon">🦚</span><span class="cat-name">Paithani Silk</span></div>
+    </div>
+  </div>
+</section>
+
+{% include '_footer.html' %}
+</body>
+</html>

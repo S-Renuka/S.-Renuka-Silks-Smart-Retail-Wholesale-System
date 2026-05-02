@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Order #{{ o.id }} — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include '_customer_nav.html' %}
+
+<div class="ph">
+  <h1>Order #{{ o.id }}</h1>
+  <div class="bc"><a href="/">Home</a> › <a href="/orders">Orders</a> › <span>#{{ o.id }}</span></div>
+</div>
+
+<section class="sec">
+  <div class="cont" style="max-width:900px;margin:0 auto">
+    <!-- Status Timeline -->
+    <div style="background:var(--white);border-radius:var(--r2);padding:2rem;border:1px solid var(--gray2);box-shadow:var(--sh);margin-bottom:2rem">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:1.5rem">Order Tracking</h3>
+      <div class="timeline">
+        {% set steps = ['placed','packed','shipped','delivered'] %}
+        {% set icons = ['📋','📦','🚚','✅'] %}
+        {% set sidx = steps.index(o.status) if o.status in steps else 0 %}
+        {% for step in steps %}{% set i = loop.index0 %}
+        <div class="tstep">
+          <div class="tdot {% if i<sidx %}done{% elif i==sidx %}cur{% endif %}">{{ icons[i] }}</div>
+          <div class="tlbl">{{ step|capitalize }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div style="text-align:center;margin-top:.5rem">
+        <span class="st-badge st-{{ o.status }}">Current: {{ o.status|upper }}</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem">
+      <!-- Order Info -->
+      <div style="background:var(--white);border-radius:var(--r);padding:1.5rem;border:1px solid var(--gray2)">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:1rem">Order Details</h3>
+        <div style="font-size:.86rem;color:var(--text2);line-height:2">
+          <div>🗓️ <strong>Date:</strong> {{ o.created_at[:10] }}</div>
+          <div>💳 <strong>Payment:</strong> {{ o.payment|upper }}</div>
+          <div>📊 <strong>Status:</strong> {{ o.pay_status|capitalize }}</div>
+          <div>💰 <strong>Total:</strong> <span style="color:var(--blue);font-weight:800;font-size:1.1rem">₹{{ o.total|int }}</span></div>
+        </div>
+      </div>
+
+      <!-- Delivery Address -->
+      <div style="background:var(--white);border-radius:var(--r);padding:1.5rem;border:1px solid var(--gray2)">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:1rem">Delivery Address</h3>
+        {% if o.line1 %}
+        <div style="font-size:.88rem;color:var(--text2);line-height:1.9">
+          <div>{{ o.line1 }}</div>
+          <div>{{ o.city }}, {{ o.state }}</div>
+          <div>PIN: {{ o.pincode }}</div>
+        </div>
+        {% else %}
+        <p style="color:var(--text3);font-size:.85rem">No address on record</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Items -->
+    <div style="background:var(--white);border-radius:var(--r2);padding:1.5rem;border:1px solid var(--gray2);box-shadow:var(--sh)">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:1rem">Items Ordered</h3>
+      {% for item in items %}
+      <div style="display:flex;gap:1rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--gray2)">
+        <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--sky4),var(--gray3));border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0">🥻</div>
+        <div style="flex:1">
+          <div style="font-weight:700;color:var(--navy)">{{ item.pn }}</div>
+          <div style="font-size:.8rem;color:var(--text3)">Qty: {{ item.qty }} × ₹{{ item.price|int }}</div>
+        </div>
+        <div style="font-weight:800;color:var(--blue)">₹{{ (item.qty*item.price)|int }}</div>
+      </div>
+      {% endfor %}
+      <div style="display:flex;justify-content:flex-end;padding-top:1rem">
+        <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;color:var(--navy)">Total: ₹{{ o.total|int }}</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;display:flex;gap:1rem">
+      <a href="/orders" class="btn btn-o">← Back to Orders</a>
+      <a href="/products" class="btn btn-p">Continue Shopping</a>
+    </div>
+  </div>
+</section>
+
+{% include '_footer.html' %}
+</body>
+</html>

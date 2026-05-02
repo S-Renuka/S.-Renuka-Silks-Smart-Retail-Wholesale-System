@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Orders — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include '_customer_nav.html' %}
+
+<div class="ph">
+  <h1>📦 My Orders</h1>
+  <div class="bc"><a href="/">Home</a> › <span>Orders</span></div>
+</div>
+
+<section class="sec">
+  <div class="cont" style="max-width:900px;margin:0 auto">
+    {% if ords %}
+    {% for o in ords %}
+    <div class="ord-card">
+      <div class="ord-top">
+        <div>
+          <div class="ord-id">Order #{{ o.id }}</div>
+          <div class="ord-date">{{ o.created_at[:10] }} &nbsp;|&nbsp; {{ o.payment|upper }}</div>
+        </div>
+        <span class="st-badge st-{{ o.status }}">{{ o.status|upper }}</span>
+      </div>
+      {% if o.line1 %}
+      <div style="font-size:.82rem;color:var(--text3);margin-bottom:.7rem">📍 {{ o.line1 }}, {{ o.city }}</div>
+      {% endif %}
+      <div class="ord-bot">
+        <span class="ord-total">₹{{ o.total|int }}</span>
+        <a href="/order/{{ o.id }}" class="btn btn-p" style="padding:8px 18px;font-size:.82rem">View Details →</a>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty">
+      <div class="empty-ic">📦</div>
+      <h3>No orders yet</h3>
+      <p>Start shopping and your orders will appear here</p>
+      <a href="/products" class="btn btn-p">Shop Now</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% include '_footer.html' %}
+</body>
+</html>

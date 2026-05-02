@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Login — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+  .login-standalone-header {
+    background: var(--navy, #1a1a3e);
+    padding: 1.1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+  }
+  .login-standalone-header .brand-icon { font-size: 1.6rem; }
+  .login-standalone-header .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .login-standalone-header .brand-name span { color: var(--gold, #c9a84c); }
+  .login-standalone-header .brand-sub {
+    font-size: .72rem;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Standalone brand header — no nav links, no home access -->
+<div class="login-standalone-header">
+  <img src="/static/logo.png" alt="S. Renuka Silks Logo" style="height:48px;width:auto;object-fit:contain;">
+  <div>
+    <div class="brand-name">S. <span>Renuka</span> Silks</div>
+    <div class="brand-sub">Premium Silk Collections</div>
+  </div>
+</div>
+
+<!-- Flash messages -->
+<div class="flashes">
+  {% with messages=get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+</div>
+
+<div class="form-page">
+  <div class="form-box">
+    <h2>Welcome Back 👋</h2>
+    <p class="sub">Login to your S. Renuka Silks account</p>
+
+    <form method="POST" action="/login">
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <input type="email" name="email" class="fi" placeholder="your@email.com" required>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <input type="password" name="pwd" class="fi" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;margin-top:.5rem">Login →</button>
+    </form>
+
+    <div class="form-link">
+      Don't have an account? <a href="/register">Register here</a>
+    </div>
+    <div class="form-link" style="margin-top:.5rem">
+      <a href="/admin/login" style="color:var(--text3);font-size:.78rem">Admin Login →</a>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

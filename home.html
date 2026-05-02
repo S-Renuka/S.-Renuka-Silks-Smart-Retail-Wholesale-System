@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>S. Renuka Silks — Premium Silk Sarees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+{% include '_nav.html' %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="hero-text">
+      <div class="hero-badge">✨ Authentic Handwoven Silks Since 1985</div>
+      <h1 class="hero-h">Discover the<br>Elegance of<br><em>Pure Silk</em></h1>
+      <p class="hero-p">Explore our curated collection of Kanjivaram, Banarasi, Mysore &amp; Paithani silk sarees — crafted with tradition, delivered with love across India.</p>
+      <div class="hero-btns">
+        <a href="/products" class="btn btn-p">🛍️ Shop Now</a>
+        <a href="/about" class="btn btn-o">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard"><div class="hcard-icon">🪷</div><span class="hcard-n">500+</span><span class="hcard-l">DESIGNS</span></div>
+      <div class="hcard"><div class="hcard-icon">⭐</div><span class="hcard-n">4.9</span><span class="hcard-l">RATING</span></div>
+      <div class="hcard"><div class="hcard-icon">🚚</div><span class="hcard-n">Pan India</span><span class="hcard-l">DELIVERY</span></div>
+      <div class="hcard"><div class="hcard-icon">🏪</div><span class="hcard-n">1000+</span><span class="hcard-l">CUSTOMERS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">Browse By</div>
+      <h2 class="sec-title">Our Silk Categories</h2>
+      <p class="sec-desc">Each category carries generations of weaving tradition and unmatched craftsmanship</p>
+    </div>
+    <div class="cats-grid">
+      {% for cat in cats %}
+      <a href="/products?cat={{ cat.id }}" class="cat-card">
+        <span class="cat-icon">{{ cat.icon }}</span>
+        <span class="cat-name">{{ cat.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED / OFFERS — only shown when there are discounted products -->
+{% if feat %}
+<section class="sec sec-alt">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">🔥 On Sale</div>
+      <h2 class="sec-title">Featured Offers</h2>
+      <p class="sec-desc">Exclusive discounts on our most loved silk sarees</p>
+    </div>
+    <div class="prods-grid">
+      {% for p in feat %}
+      <div class="pcard">
+        <div class="pcard-img" style="padding:0;overflow:hidden;">
+          {% set name_lower = p.name|lower %}
+          {% set cat_lower = (p.fabric or '')|lower %}
+          {% if 'kanjivaram' in name_lower or 'kanchipuram' in name_lower %}{% set img_src = '/static/sarees/kanjivaram_red.png' %}
+          {% elif 'banarasi' in name_lower or 'banaras' in name_lower %}{% set img_src = '/static/sarees/banarasi_purple.png' %}
+          {% elif 'mysore' in name_lower %}{% set img_src = '/static/sarees/mysore_green.png' %}
+          {% elif 'chanderi' in name_lower %}{% set img_src = '/static/sarees/chanderi_pink.png' %}
+          {% elif 'paithani' in name_lower %}{% set img_src = '/static/sarees/paithani_blue.png' %}
+          {% elif 'patola' in name_lower %}{% set img_src = '/static/sarees/patola_orange.png' %}
+          {% elif 'tussar' in name_lower %}{% set img_src = '/static/sarees/tussar_gold.png' %}
+          {% elif 'pochampally' in name_lower or 'ikat' in name_lower %}{% set img_src = '/static/sarees/pochampally_navy.png' %}
+          {% elif p.id % 5 == 0 %}{% set img_src = '/static/sarees/kanjivaram_red.png' %}
+          {% elif p.id % 5 == 1 %}{% set img_src = '/static/sarees/banarasi_purple.png' %}
+          {% elif p.id % 5 == 2 %}{% set img_src = '/static/sarees/paithani_blue.png' %}
+          {% elif p.id % 5 == 3 %}{% set img_src = '/static/sarees/mysore_green.png' %}
+          {% else %}{% set img_src = '/static/sarees/chanderi_pink.png' %}
+          {% endif %}
+          <img src="{{ img_src }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+          {% if p.discount %}<div class="pbadge">-{{ p.discount|int }}%</div>{% endif %}
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-cat">{{ p.fabric }}</div>
+          <div class="pcard-name">{{ p.name }}</div>
+          <div class="pcard-fab">{{ p.color }} · {{ p.design }}</div>
+          <div class="pcard-price">
+            <span class="price-now">₹{{ (p.retail_price*(1-p.discount/100))|int }}</span>
+            {% if p.discount %}<span class="price-was">₹{{ p.retail_price|int }}</span><span class="price-save">{{ p.discount|int }}% off</span>{% endif %}
+          </div>
+          <div class="pcard-stock {% if p.stock>5 %}ok{% elif p.stock>0 %}low{% else %}out{% endif %}">
+            {% if p.stock>5 %}✅ In Stock{% elif p.stock>0 %}⚠️ Only {{ p.stock }} left!{% else %}❌ Out of Stock{% endif %}
+          </div>
+          <div class="pcard-acts">
+            {% if session.uid and p.stock>0 %}
+            <form method="POST" action="/cart/add/{{ p.id }}" style="flex:1">
+              <input type="hidden" name="qty" value="1">
+              <button class="btn-add" type="submit">🛒 Add to Cart</button>
+            </form>
+            {% else %}
+            <a href="/login" class="btn-add">🛒 Add to Cart</a>
+            {% endif %}
+            <a href="/product/{{ p.id }}" class="btn-eye">👁️</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="/products" class="btn btn-p">View All Products →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- WHY CHOOSE US -->
+<section class="sec {% if not feat %}sec-alt{% endif %}">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">Why Choose Us</div>
+      <h2 class="sec-title">The Renuka Silks Promise</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-item"><div class="feat-icon">🚚</div><div class="feat-title">Pan India Delivery</div><div class="feat-desc">Fast &amp; tracked shipping across all states. Free above ₹2,000.</div></div>
+      <div class="feat-item"><div class="feat-icon">✅</div><div class="feat-title">100% Authentic</div><div class="feat-desc">GI certified pure silk, no compromise, no synthetic blends.</div></div>
+      <div class="feat-item"><div class="feat-icon">💳</div><div class="feat-title">Secure Payments</div><div class="feat-desc">UPI, Cards, Net Banking &amp; Cash on Delivery. All safe &amp; encrypted.</div></div>
+      <div class="feat-item"><div class="feat-icon">🔄</div><div class="feat-title">Easy Returns</div><div class="feat-desc">7-day hassle-free returns with full refund guarantee.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+{% if revs %}
+<section class="sec {% if not feat %}{% else %}{% endif %}">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">Testimonials</div>
+      <h2 class="sec-title">Customer Reviews</h2>
+      <p class="sec-desc">What our happy customers are saying about us</p>
+    </div>
+    <div class="rev-grid">
+      {% for r in revs %}
+      <div class="rev-card">
+        <div class="rev-top">
+          <span class="rev-name">{{ r.un }}</span>
+          <span class="rev-stars">{{ '⭐'*r.rating }}</span>
+        </div>
+        <div class="rev-prod">{{ r.pn }}</div>
+        <div class="rev-text">{{ r.review }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include '_footer.html' %}
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact Us — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;}
+.map-section{margin-top:3rem;}
+.map-container{border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(10,22,40,.18);border:3px solid var(--sky3);}
+.map-header{background:linear-gradient(135deg,var(--navy),var(--blue2));padding:1.2rem 1.8rem;display:flex;align-items:center;gap:1rem;}
+.map-header h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:800;color:#fff;}
+.map-header p{font-size:.78rem;color:var(--sky3);margin-top:2px;}
+.map-header-icon{font-size:1.8rem;}
+.map-frame{width:100%;height:420px;display:block;border:none;}
+.map-footer{background:var(--navy);padding:.9rem 1.8rem;display:flex;gap:2rem;flex-wrap:wrap;}
+.map-foot-item{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--sky3);}
+.map-foot-item strong{color:#fff;}
+.directions-btn{margin-left:auto;background:linear-gradient(135deg,var(--sky),var(--blue3));color:#fff;border:none;padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .3s;}
+.directions-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(56,182,255,.35);}
+.con-info-card{background:linear-gradient(145deg,var(--navy),var(--blue2));border-radius:20px;padding:2.5rem;color:#fff;}
+.con-info-card h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;margin-bottom:.8rem;}
+.con-info-card .sub{color:var(--sky3);opacity:.85;margin-bottom:2rem;font-size:.9rem;line-height:1.7;}
+.ci-row{display:flex;gap:1rem;margin-bottom:1.3rem;align-items:flex-start;}
+.ci-ico{width:44px;height:44px;background:rgba(56,182,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.ci-lbl{font-size:.68rem;color:var(--sky3);opacity:.7;letter-spacing:1px;text-transform:uppercase;}
+.ci-v{font-size:.9rem;font-weight:600;margin-top:2px;line-height:1.5;}
+.soc-row{display:flex;gap:.8rem;margin-top:2rem;}
+.soc{width:40px;height:40px;border-radius:50%;background:rgba(56,182,255,.12);border:1px solid rgba(56,182,255,.2);display:flex;align-items:center;justify-content:center;color:var(--sky3);transition:all .3s;font-size:1rem;text-decoration:none;}
+.soc:hover{background:var(--blue3);color:#fff;}
+.hours-box{background:rgba(255,255,255,.08);border-radius:12px;padding:1rem 1.2rem;margin-top:1.5rem;}
+.hours-box h4{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky3);opacity:.7;margin-bottom:.7rem;font-family:'DM Sans',sans-serif;}
+.hours-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.hours-row:last-child{border:none;}
+.hours-row .day{color:var(--sky3);}
+.hours-row .time{color:#fff;font-weight:600;}
+.hours-row .closed{color:#FF8A80;}
+.form-card{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 8px 40px rgba(10,22,40,.12);border:1.5px solid var(--gray2);}
+.form-card h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:.3rem;}
+.form-card .sub{color:var(--text3);font-size:.85rem;margin-bottom:1.5rem;}
+@media(max-width:900px){.con-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+{% include '_nav.html' %}
+
+<div class="ph">
+  <h1>📞 Contact Us</h1>
+  <p>We're here to help — visit us or drop a message</p>
+  <div class="bc"><a href="/">Home</a> › <span>Contact</span></div>
+</div>
+
+<section class="sec">
+  <div class="cont">
+    <div class="con-grid">
+
+      <!-- LEFT: Contact Info -->
+      <div>
+        <div class="con-info-card">
+          <h2>Get In Touch</h2>
+          <p class="sub">Whether you're a retail customer or wholesale buyer, we'd love to hear from you. Visit our store or reach out online.</p>
+
+          <div class="ci-row">
+            <div class="ci-ico">📍</div>
+            <div>
+              <div class="ci-lbl">Our Store</div>
+              <div class="ci-v">No. 12, Silk Market Road<br>Kanchipuram, Tamil Nadu — 631 502</div>
+            </div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico">📞</div>
+            <div>
+              <div class="ci-lbl">Phone / WhatsApp</div>
+              <div class="ci-v">+91 98765 43210<br>+91 91234 56789</div>
+            </div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico">📧</div>
+            <div>
+              <div class="ci-lbl">Email</div>
+              <div class="ci-v">info@renukasilks.com<br>orders@renukasilks.com</div>
+            </div>
+          </div>
+
+          <div class="hours-box">
+            <h4>Business Hours</h4>
+            <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><span class="day">Saturday</span><span class="time">9:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Sunday</span><span class="closed">Closed</span></div>
+          </div>
+
+          <div class="soc-row">
+            <a href="#" class="soc" title="Facebook">📘</a>
+            <a href="#" class="soc" title="Instagram">📸</a>
+            <a href="#" class="soc" title="WhatsApp">📱</a>
+            <a href="#" class="soc" title="YouTube">▶️</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <div>
+        <div class="form-card">
+          <h2>Send a Message</h2>
+          <p class="sub">We reply within 24 business hours</p>
+          <form>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+              <div class="fg"><label class="fl">Your Name *</label><input type="text" class="fi" placeholder="Full name" required></div>
+              <div class="fg"><label class="fl">Phone</label><input type="text" class="fi" placeholder="+91 XXXXX XXXXX"></div>
+            </div>
+            <div class="fg"><label class="fl">Email *</label><input type="email" class="fi" placeholder="your@email.com" required></div>
+            <div class="fg">
+              <label class="fl">Subject</label>
+              <select class="fsel2">
+                <option>Product Inquiry</option>
+                <option>Wholesale Order</option>
+                <option>Order Tracking</option>
+                <option>Return / Exchange</option>
+                <option>Custom Order</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg"><label class="fl">Message *</label><textarea class="fta" placeholder="Tell us how we can help you..." style="min-height:120px" required></textarea></div>
+            <button type="submit" class="btn btn-p" style="width:100%;justify-content:center">Send Message 📨</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE MAP SECTION -->
+    <div class="map-section">
+      <div class="sec-hd" style="margin-bottom:1.5rem">
+        <div class="sec-tag">📍 Find Us</div>
+        <h2 class="sec-title">Visit Our Store</h2>
+        <p class="sec-desc">Come visit us at Kanchipuram — the silk city of India</p>
+      </div>
+
+      <div class="map-container">
+        <div class="map-header">
+          <span class="map-header-icon">🗺️</span>
+          <div>
+            <h3>S. Renuka Silks — Kanchipuram</h3>
+            <p>No. 12, Silk Market Road, Kanchipuram, Tamil Nadu 631502</p>
+          </div>
+        </div>
+
+        <!-- 
+          Google Maps embed for Kanchipuram Silk Market.
+          To use YOUR exact shop location:
+            1. Go to maps.google.com
+            2. Search your shop address
+            3. Click Share → Embed a map → Copy the src URL
+            4. Replace the src below with your URL
+        -->
+        <iframe
+          class="map-frame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3893.167964802617!2d79.70149577507553!3d12.83836918742827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52c45f75c5bf33%3A0x4a8e1f6a7b5c2d3e!2sKanchipuram%20Silk%20Market!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="S. Renuka Silks Location — Kanchipuram">
+        </iframe>
+
+        <div class="map-footer">
+          <div class="map-foot-item">📍 <strong>Kanchipuram Silk Market, Tamil Nadu</strong></div>
+          <div class="map-foot-item">🚂 <strong>2 km</strong> from Kanchipuram Railway Station</div>
+          <div class="map-foot-item">🚌 <strong>Bus Stop:</strong> Silk Market Junction</div>
+          <a href="https://maps.google.com/?q=Kanchipuram+Silk+Market+Tamil+Nadu"
+             target="_blank" rel="noopener" class="directions-btn">
+            🗺️ Get Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- HOW TO REACH -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem;margin-top:2rem">
+        <div style="background:#fff;border-radius:14px;padding:1.3rem;border:1.5px solid var(--gray2);box-shadow:var(--sh)">
+          <div style="font-size:1.8rem;margin-bottom:.7rem">🚂</div>
+          <div style="font-weight:800;color:var(--navy);margin-bottom:.3rem;font-family:'Playfair Display',serif">By Train</div>
+          <div style="font-size:.82rem;color:var(--text3);line-height:1.6">Kanchipuram Railway Station — 2 km away. Auto-rickshaws available outside the station.</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:1.3rem;border:1.5px solid var(--gray2);box-shadow:var(--sh)">
+          <div style="font-size:1.8rem;margin-bottom:.7rem">🚌</div>
+          <div style="font-weight:800;color:var(--navy);margin-bottom:.3rem;font-family:'Playfair Display',serif">By Bus</div>
+          <div style="font-size:.82rem;color:var(--text3);line-height:1.6">TNSTC buses from Chennai (2 hrs). Alight at Silk Market bus stop.</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:1.3rem;border:1.5px solid var(--gray2);box-shadow:var(--sh)">
+          <div style="font-size:1.8rem;margin-bottom:.7rem">🚗</div>
+          <div style="font-weight:800;color:var(--navy);margin-bottom:.3rem;font-family:'Playfair Display',serif">By Car</div>
+          <div style="font-size:.82rem;color:var(--text3);line-height:1.6">75 km from Chennai on NH48. Ample parking available near the market.</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:1.3rem;border:1.5px solid var(--gray2);box-shadow:var(--sh)">
+          <div style="font-size:1.8rem;margin-bottom:.7rem">✈️</div>
+          <div style="font-weight:800;color:var(--navy);margin-bottom:.3rem;font-family:'Playfair Display',serif">By Flight</div>
+          <div style="font-size:.82rem;color:var(--text3);line-height:1.6">Nearest airport: Chennai (MAA) — 75 km. Cab/taxi services available.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% include '_footer.html' %}
+</body>
+</html>

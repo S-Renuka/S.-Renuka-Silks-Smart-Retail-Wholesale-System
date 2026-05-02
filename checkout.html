@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Checkout — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+.gps-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#00897B,#00695C);color:#fff;border:none;padding:10px 18px;border-radius:50px;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .3s;margin-bottom:1.2rem;width:100%;justify-content:center;}
+.gps-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,137,123,.35);}
+.gps-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.gps-status{font-size:.78rem;padding:.6rem 1rem;border-radius:8px;margin-bottom:.8rem;font-weight:600;display:none;}
+.gps-status.loading{background:#E3F2FD;color:#1565C0;display:block;}
+.gps-status.success{background:#E8F5E9;color:#2E7D32;display:block;}
+.gps-status.error{background:#FFEBEE;color:#C62828;display:block;}
+.addr-divider{display:flex;align-items:center;gap:.8rem;margin:.8rem 0;color:var(--text3);font-size:.8rem;}
+.addr-divider::before,.addr-divider::after{content:'';flex:1;height:1px;background:var(--gray2);}
+select.fi{appearance:auto;}
+.state-district-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.pincode-area-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+</style>
+</head>
+<body>
+{% include '_customer_nav.html' %}
+
+<div class="ph">
+  <h1>💳 Checkout</h1>
+  <div class="bc"><a href="/">Home</a> › <a href="/cart">Cart</a> › <span>Checkout</span></div>
+</div>
+
+<section class="sec">
+  <div class="cont">
+    <form method="POST" action="/checkout" id="checkout-form">
+      <div class="co-grid">
+        <div>
+
+          <!-- ── DELIVERY ADDRESS ── -->
+          <div class="co-sec">
+            <h3>📍 Delivery Address</h3>
+
+            {% if addrs %}
+              {% for a in addrs %}
+              <label class="addr-opt">
+                <input type="radio" name="aid" value="{{ a.id }}" {% if loop.first %}checked{% endif %}>
+                <div>
+                  <div style="font-weight:700;color:var(--navy);font-size:.9rem">{{ a.line1 }}</div>
+                  <div style="font-size:.78rem;color:var(--text3);margin-top:2px">{{ a.city }}, {{ a.state }} — {{ a.pincode }}</div>
+                </div>
+              </label>
+              {% endfor %}
+              <div style="margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--gray2)">
+                <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.86rem;color:var(--blue3);font-weight:700">
+                  <input type="radio" name="aid" value="" id="newadr"> + Add New Address
+                </label>
+              </div>
+            {% endif %}
+
+            <!-- NEW ADDRESS FORM -->
+            <div id="nadr" style="margin-top:1rem;{% if addrs %}display:none{% endif %}">
+
+              <!-- GPS Button -->
+              <button type="button" class="gps-btn" id="gps-btn" onclick="getGPSLocation()">
+                📡 Auto-fill Address using GPS Location
+              </button>
+              <div class="gps-status" id="gps-status"></div>
+
+              <div class="addr-divider">or fill manually</div>
+
+              <!-- House / Street / Area -->
+              <div class="fg">
+                <label class="fl">House No. / Street / Area *</label>
+                <textarea class="fta" name="line1" id="inp-line1" placeholder="e.g. No. 12, Gandhi Road, Silk Nagar" style="min-height:65px" required></textarea>
+              </div>
+
+              <!-- State → District (cascading) -->
+              <div class="state-district-row">
+                <div class="fg">
+                  <label class="fl">State *</label>
+                  <select class="fi" name="state" id="inp-state" onchange="loadDistricts(this.value)" required>
+                    <option value="">— Select State —</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                    <option>Delhi</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Puducherry</option>
+                    <option>Chandigarh</option>
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Lakshadweep</option>
+                    <option>Dadra and Nagar Haveli</option>
+                    <option>Daman and Diu</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label class="fl">District *</label>
+                  <select class="fi" name="city" id="inp-district" required>
+                    <option value="">— Select State first —</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Area / Locality + Pincode -->
+              <div class="pincode-area-row">
+                <div class="fg">
+                  <label class="fl">Area / Locality</label>
+                  <input type="text" class="fi" name="area" id="inp-area" placeholder="e.g. Anna Nagar, Velachery">
+                </div>
+                <div class="fg">
+                  <label class="fl">Pincode *</label>
+                  <input type="text" class="fi" name="pin" id="inp-pin" placeholder="6-digit pincode"
+                    maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required>
+                </div>
+              </div>
+
+              <div id="addr-error"></div>
+            </div>
+          </div>
+
+          <!-- ── ORDER NOTES ── -->
+          <div class="co-sec">
+            <h3>📝 Order Notes <span style="font-size:.72rem;color:var(--text3);font-weight:400">(optional)</span></h3>
+            <textarea class="fta" name="notes" placeholder="Any special instructions for your order (e.g. gift wrapping, colour preference, blouse size)..." style="min-height:70px"></textarea>
+          </div>
+
+          <!-- ── PAYMENT METHOD ── -->
+          <div class="co-sec">
+            <h3>💳 Payment Method</h3>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="upi" checked>
+              <div><div class="po-lbl">📱 UPI Payment</div><div class="po-desc">Google Pay, PhonePe, Paytm, BHIM</div></div>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="card">
+              <div><div class="po-lbl">💳 Debit / Credit Card</div><div class="po-desc">Visa, Mastercard, RuPay, Amex</div></div>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="netbanking">
+              <div><div class="po-lbl">🏦 Net Banking</div><div class="po-desc">All major Indian banks supported</div></div>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="cod">
+              <div><div class="po-lbl">💵 Cash on Delivery</div><div class="po-desc">Pay when your order arrives at your door</div></div>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- ── ORDER SUMMARY ── -->
+        <div class="summary-box" style="position:sticky;top:80px">
+          <h3>Order Summary</h3>
+          {% for item in items %}
+          <div class="s-row">
+            <span style="font-size:.82rem">{{ item.name[:20] }}{% if item.name|length>20 %}...{% endif %} ×{{ item.quantity }}</span>
+            <span class="s-val">₹{{ (item.price*item.quantity*(1-item.discount/100))|int }}</span>
+          </div>
+          {% endfor %}
+          <div class="s-row"><span>Shipping</span><span class="s-val" style="color:var(--success)">FREE</span></div>
+          <div class="s-row tot"><span>Total</span><span>₹{{ total|int }}</span></div>
+          <div style="background:var(--sky4);border-radius:var(--r);padding:.9rem;margin-top:1rem;font-size:.82rem;color:var(--text2)">
+            📅 Expected Delivery: <strong>{{ dd }}</strong>
+          </div>
+          <button type="submit" class="btn btn-g" style="width:100%;justify-content:center;margin-top:1.5rem;font-size:1rem">
+            ✅ Place Order — ₹{{ total|int }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+// ── Show / hide new address form ───────────────────────
+document.querySelectorAll('input[name="aid"]').forEach(r => {
+  r.addEventListener('change', function() {
+    document.getElementById('nadr').style.display = this.value === '' ? 'block' : 'none';
+  });
+});
+
+// ── Indian districts by state ─────────────────────────
+const DISTRICTS = {
+  "Tamil Nadu": ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"],
+  "Andhra Pradesh": ["Alluri Sitharama Raju","Anakapalli","Ananthapuramu","Bapatla","Chittoor","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Manyam","NTR","Nandyal","Nellore","Palnadu","Prakasam","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],
+  "Karnataka": ["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapur","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davangere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayapura","Yadgir"],
+  "Kerala": ["Alappuzha","Ernakulam","Idukki","Kannur","Kasaragod","Kollam","Kottayam","Kozhikode","Malappuram","Palakkad","Pathanamthitta","Thiruvananthapuram","Thrissur","Wayanad"],
+  "Telangana": ["Adilabad","Bhadradri Kothagudem","Hanamkonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Kumuram Bheem","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal–Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],
+  "Maharashtra": ["Ahmednagar","Akola","Amravati","Aurangabad","Beed","Bhandara","Buldhana","Chandrapur","Dhule","Gadchiroli","Gondia","Hingoli","Jalgaon","Jalna","Kolhapur","Latur","Mumbai City","Mumbai Suburban","Nagpur","Nanded","Nandurbar","Nashik","Osmanabad","Palghar","Parbhani","Pune","Raigad","Ratnagiri","Sangli","Satara","Sindhudurg","Solapur","Thane","Wardha","Washim","Yavatmal"],
+  "Gujarat": ["Ahmedabad","Amreli","Anand","Aravalli","Banaskantha","Bharuch","Bhavnagar","Botad","Chhota Udaipur","Dahod","Dang","Devbhoomi Dwarka","Gandhinagar","Gir Somnath","Jamnagar","Junagadh","Kheda","Kutch","Mahisagar","Mehsana","Morbi","Narmada","Navsari","Panchmahal","Patan","Porbandar","Rajkot","Sabarkantha","Surat","Surendranagar","Tapi","Vadodara","Valsad"],
+  "Rajasthan": ["Ajmer","Alwar","Banswara","Baran","Barmer","Bharatpur","Bhilwara","Bikaner","Bundi","Chittorgarh","Churu","Dausa","Dholpur","Dungarpur","Hanumangarh","Jaipur","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Karauli","Kota","Nagaur","Pali","Pratapgarh","Rajsamand","Sawai Madhopur","Sikar","Sirohi","Sri Ganganagar","Tonk","Udaipur"],
+  "Uttar Pradesh": ["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kushinagar","Lakhimpur Kheri","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],
+  "West Bengal": ["Alipurduar","Bankura","Birbhum","Cooch Behar","Dakshin Dinajpur","Darjeeling","Hooghly","Howrah","Jalpaiguri","Jhargram","Kalimpong","Kolkata","Malda","Murshidabad","Nadia","North 24 Parganas","Paschim Bardhaman","Paschim Medinipur","Purba Bardhaman","Purba Medinipur","Purulia","South 24 Parganas","Uttar Dinajpur"],
+  "Madhya Pradesh": ["Agar Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Hoshangabad","Indore","Jabalpur","Jhabua","Katni","Khandwa","Khargone","Mandla","Mandsaur","Morena","Narsinghpur","Neemuch","Niwari","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"],
+  "Bihar": ["Araria","Arwal","Aurangabad","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","East Champaran","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Purnia","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali","West Champaran"],
+  "Delhi": ["Central Delhi","East Delhi","New Delhi","North Delhi","North East Delhi","North West Delhi","Shahdara","South Delhi","South East Delhi","South West Delhi","West Delhi"],
+  "Punjab": ["Amritsar","Barnala","Bathinda","Faridkot","Fatehgarh Sahib","Fazilka","Ferozepur","Gurdaspur","Hoshiarpur","Jalandhar","Kapurthala","Ludhiana","Mansa","Moga","Mohali","Muktsar","Pathankot","Patiala","Rupnagar","Sangrur","Shahid Bhagat Singh Nagar","Tarn Taran"],
+  "Haryana": ["Ambala","Bhiwani","Charkhi Dadri","Faridabad","Fatehabad","Gurugram","Hisar","Jhajjar","Jind","Kaithal","Karnal","Kurukshetra","Mahendragarh","Nuh","Palwal","Panchkula","Panipat","Rewari","Rohtak","Sirsa","Sonipat","Yamunanagar"],
+  "Odisha": ["Angul","Balangir","Balasore","Bargarh","Bhadrak","Boudh","Cuttack","Debagarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghpur","Jajpur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Kendujhar","Khordha","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Subarnapur","Sundargarh"],
+  "Assam": ["Bajali","Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metropolitan","Karbi Anglong","Karimganj","Kokrajhar","Lakhimpur","Majuli","Morigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara-Mankachar","Tinsukia","Udalguri","West Karbi Anglong"],
+  "Jharkhand": ["Bokaro","Chatra","Deoghar","Dhanbad","Dumka","East Singhbhum","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamtara","Khunti","Koderma","Latehar","Lohardaga","Pakur","Palamu","Ramgarh","Ranchi","Sahebganj","Seraikela Kharsawan","Simdega","West Singhbhum"],
+  "Himachal Pradesh": ["Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu","Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"],
+  "Uttarakhand": ["Almora","Bageshwar","Chamoli","Champawat","Dehradun","Haridwar","Nainital","Pauri Garhwal","Pithoragarh","Rudraprayag","Tehri Garhwal","Udham Singh Nagar","Uttarkashi"],
+  "Goa": ["North Goa","South Goa"],
+  "Chhattisgarh": ["Balod","Baloda Bazar","Balrampur","Bastar","Bemetara","Bijapur","Bilaspur","Dantewada","Dhamtari","Durg","Gariaband","Gaurela-Pendra-Marwahi","Janjgir-Champa","Jashpur","Kabirdham","Kanker","Khairagarh","Kondagaon","Korba","Koriya","Mahasamund","Manendragarh","Mohla-Manpur","Mungeli","Narayanpur","Raigarh","Raipur","Rajnandgaon","Sakti","Sarangarh-Bilaigarh","Sukma","Surajpur","Surguja"],
+  "Puducherry": ["Karaikal","Mahe","Puducherry","Yanam"],
+  "Jammu and Kashmir": ["Anantnag","Bandipora","Baramulla","Budgam","Doda","Ganderbal","Jammu","Kathua","Kishtwar","Kulgam","Kupwara","Poonch","Pulwama","Rajouri","Ramban","Reasi","Samba","Shopian","Srinagar","Udhampur"],
+  "Chandigarh": ["Chandigarh"],
+  "Ladakh": ["Kargil","Leh"],
+  "Tripura": ["Dhalai","Gomati","Khowai","North Tripura","Sepahijala","South Tripura","Unakoti","West Tripura"],
+  "Manipur": ["Bishnupur","Chandel","Churachandpur","Imphal East","Imphal West","Jiribam","Kakching","Kamjong","Kangpokpi","Noney","Pherzawl","Senapati","Tamenglong","Tengnoupal","Thoubal","Ukhrul"],
+  "Meghalaya": ["East Garo Hills","East Jaintia Hills","East Khasi Hills","Eastern West Khasi Hills","North Garo Hills","Ri Bhoi","South Garo Hills","South West Garo Hills","South West Khasi Hills","West Garo Hills","West Jaintia Hills","West Khasi Hills"],
+  "Nagaland": ["Chumoukedima","Dimapur","Kiphire","Kohima","Longleng","Mokokchung","Mon","Niuland","Noklak","Peren","Phek","Tseminyu","Tuensang","Wokha","Zunheboto"],
+  "Mizoram": ["Aizawl","Champhai","Hnahthial","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saitual","Serchhip"],
+  "Sikkim": ["East Sikkim","North Sikkim","Pakyong","Soreng","South Sikkim","West Sikkim"],
+  "Arunachal Pradesh": ["Anjaw","Changlang","Dibang Valley","East Kameng","East Siang","Itanagar Capital Complex","Kamle","Kra Daadi","Kurung Kumey","Lepa Rada","Lohit","Longding","Lower Dibang Valley","Lower Siang","Lower Subansiri","Namsai","Pakke-Kessang","Papum Pare","Shi Yomi","Siang","Tirap","Upper Siang","Upper Subansiri","West Kameng","West Siang"],
+  "Andaman and Nicobar Islands": ["Nicobar","North and Middle Andaman","South Andaman"]
+};
+
+function loadDistricts(state) {
+  const sel = document.getElementById('inp-district');
+  sel.innerHTML = '<option value="">— Select District —</option>';
+  if (!state || !DISTRICTS[state]) return;
+  DISTRICTS[state].forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    sel.appendChild(opt);
+  });
+}
+
+function setSelectValue(sel, val) {
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value.toLowerCase() === val.toLowerCase() ||
+        sel.options[i].text.toLowerCase().includes(val.toLowerCase())) {
+      sel.selectedIndex = i; return true;
+    }
+  }
+  return false;
+}
+
+// ── GPS Location autofill ──────────────────────────────
+async function getGPSLocation() {
+  const btn = document.getElementById('gps-btn');
+  const status = document.getElementById('gps-status');
+
+  if (!navigator.geolocation) {
+    status.className = 'gps-status error';
+    status.textContent = '❌ GPS not supported on this device/browser.';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Getting your location...';
+  status.className = 'gps-status loading';
+  status.textContent = '📡 Fetching GPS coordinates...';
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const { latitude, longitude, accuracy } = pos.coords;
+      status.textContent = `📍 Got coordinates (±${Math.round(accuracy)}m). Looking up address...`;
+
+      try {
+        // Using free Nominatim reverse geocoding (no API key needed)
+        const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json&addressdetails=1&accept-language=en`;
+        const res = await fetch(url, { headers: { 'User-Agent': 'RenukaSilks/1.0' } });
+        const data = await res.json();
+        const addr = data.address;
+
+        // Fill address fields
+        const road = addr.road || addr.pedestrian || addr.footway || addr.path || '';
+        const suburb = addr.suburb || addr.neighbourhood || addr.hamlet || '';
+        const locality = addr.locality || addr.village || addr.town || '';
+        const line1Parts = [addr.house_number, road, suburb, locality].filter(Boolean);
+        document.getElementById('inp-line1').value = line1Parts.join(', ') || data.display_name.split(',').slice(0,3).join(',');
+
+        // State
+        const stateVal = addr.state || '';
+        const stateSel = document.getElementById('inp-state');
+        if (setSelectValue(stateSel, stateVal)) {
+          loadDistricts(stateSel.value);
+          // District
+          const districtVal = addr.county || addr.state_district || addr.district || '';
+          if (districtVal) {
+            setTimeout(() => setSelectValue(document.getElementById('inp-district'), districtVal), 100);
+          }
+        }
+
+        // Area / locality
+        const areaVal = addr.suburb || addr.neighbourhood || addr.quarter || '';
+        if (areaVal) document.getElementById('inp-area').value = areaVal;
+
+        // Pincode
+        const pin = addr.postcode || '';
+        if (pin) document.getElementById('inp-pin').value = pin;
+
+        status.className = 'gps-status success';
+        status.textContent = `✅ Address filled from GPS! Please verify and correct if needed.`;
+        btn.textContent = '✅ GPS Address Filled';
+      } catch (err) {
+        status.className = 'gps-status error';
+        status.textContent = '⚠️ Could not fetch address details. Please fill in manually.';
+        btn.disabled = false;
+        btn.innerHTML = '📡 Retry GPS Location';
+      }
+    },
+    (err) => {
+      btn.disabled = false;
+      btn.innerHTML = '📡 Auto-fill Address using GPS Location';
+      status.className = 'gps-status error';
+      const msgs = {
+        1: '❌ Location permission denied. Please allow location access and try again.',
+        2: '❌ Location unavailable. Check your device GPS settings.',
+        3: '❌ Location request timed out. Please try again or fill manually.'
+      };
+      status.textContent = msgs[err.code] || '❌ Unable to get location.';
+    },
+    { timeout: 12000, maximumAge: 60000, enableHighAccuracy: true }
+  );
+}
+
+// ── Form validation before submit ─────────────────────
+document.getElementById('checkout-form').addEventListener('submit', function(e) {
+  const selected = document.querySelector('input[name="aid"]:checked');
+  const isNew = !selected || selected.value === '';
+  if (!isNew) return; // saved address selected, allow submit
+
+  const line1 = document.getElementById('inp-line1').value.trim();
+  const state = document.getElementById('inp-state').value;
+  const district = document.getElementById('inp-district').value;
+  const pin = document.getElementById('inp-pin').value.trim();
+
+  const errs = [];
+  if (!line1) errs.push('House / Street / Area');
+  if (!state) errs.push('State');
+  if (!district) errs.push('District');
+  if (!pin || !/^\d{6}$/.test(pin)) errs.push('Valid 6-digit Pincode');
+
+  if (errs.length) {
+    e.preventDefault();
+    const errEl = document.getElementById('addr-error');
+    errEl.style.cssText = 'background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;padding:.75rem 1rem;margin-top:.75rem;font-size:.85rem;font-weight:600;';
+    errEl.textContent = '⚠️ Please fill in: ' + errs.join(', ');
+    document.getElementById('nadr').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+</script>
+
+{% include '_footer.html' %}
+</body>
+</html>

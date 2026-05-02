@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{{ p.name }} — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include '_customer_nav.html' %}
+
+<div class="ph">
+  <h1>Product Details</h1>
+  <div class="bc"><a href="/">Home</a> › <a href="/products">Shop</a> › <span>{{ p.name }}</span></div>
+</div>
+
+<section class="sec">
+  <div class="cont">
+    <div class="pd-grid">
+      <div class="pd-imgs">
+        {% set name_lower = p.name|lower %}
+        {% if 'kanjivaram' in name_lower or 'kanchipuram' in name_lower %}
+          {% set imgs = ['/static/sarees/kanjivaram_red.png','/static/sarees/kanjivaram_green.png','/static/sarees/kanjivaram_maroon.png'] %}
+        {% elif 'banarasi' in name_lower or 'banaras' in name_lower %}
+          {% set imgs = ['/static/sarees/banarasi_purple.png','/static/sarees/patola_orange.png','/static/sarees/ikkat_magenta.png'] %}
+        {% elif 'mysore' in name_lower %}
+          {% set imgs = ['/static/sarees/mysore_green.png','/static/sarees/kanjivaram_green.png','/static/sarees/tussar_gold.png'] %}
+        {% elif 'chanderi' in name_lower %}
+          {% set imgs = ['/static/sarees/chanderi_pink.png','/static/sarees/kota_blue.png','/static/sarees/tussar_gold.png'] %}
+        {% elif 'paithani' in name_lower %}
+          {% set imgs = ['/static/sarees/paithani_blue.png','/static/sarees/pochampally_navy.png','/static/sarees/mysore_green.png'] %}
+        {% else %}
+          {% set imgs = ['/static/sarees/kanjivaram_red.png','/static/sarees/banarasi_purple.png','/static/sarees/chanderi_pink.png'] %}
+        {% endif %}
+        <div class="main-img" style="padding:0;overflow:hidden;border-radius:var(--r2);">
+          <img id="main-saree-img" src="{{ imgs[0] }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r2);">
+        </div>
+        <div class="thumbs">
+          {% for src in imgs %}
+          <div class="thumb {% if loop.first %}on{% endif %}" style="padding:0;overflow:hidden;" onclick="document.getElementById('main-saree-img').src='{{ src }}';document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('on'));this.classList.add('on')">
+            <img src="{{ src }}" alt="view" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="pd-info">
+        <div class="pcard-cat">{{ p.cn }}</div>
+        <h1>{{ p.name }}</h1>
+        <div class="star-row">
+          <div class="stars">
+            {% set r = (avg.av if avg.av else 5)|round|int %}
+            {% for i in range(r) %}⭐{% endfor %}
+          </div>
+          <span class="star-ct">({{ revs|length }} reviews)</span>
+        </div>
+
+        <div class="det-prices">
+          <div class="dp-row">
+            <span class="dp-lbl">Retail:</span>
+            <span class="dp-val">₹{{ (p.retail_price*(1-p.discount/100))|int }}</span>
+            {% if p.discount %}<span class="dp-was">₹{{ p.retail_price|int }}</span><span class="dp-save">Save ₹{{ (p.retail_price*p.discount/100)|int }}</span>{% endif %}
+          </div>
+          {% if session.utype=='wholesale' %}
+          <div class="dp-row">
+            <span class="dp-lbl">Wholesale:</span>
+            <span class="dp-val" style="color:var(--success)">₹{{ p.wholesale_price|int }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="det-meta">
+          <div><div class="dm-label">Fabric</div><div class="dm-val">{{ p.fabric }}</div></div>
+          <div><div class="dm-label">Color</div><div class="dm-val">{{ p.color }}</div></div>
+          <div><div class="dm-label">Design</div><div class="dm-val">{{ p.design }}</div></div>
+          <div><div class="dm-label">Min. Qty</div><div class="dm-val">{{ p.min_qty }} pc</div></div>
+        </div>
+
+        {% if p.stock>0 %}
+        <span class="stock-tag st-in">✅ In Stock ({{ p.stock }} available)</span>
+        {% else %}
+        <span class="stock-tag st-out">❌ Out of Stock</span>
+        {% endif %}
+
+        {% if p.description %}
+        <p style="color:var(--text2);font-size:.92rem;line-height:1.75;margin-bottom:1.5rem">{{ p.description }}</p>
+        {% endif %}
+
+        {% if p.stock>0 %}
+        <form method="POST" action="/cart/add/{{ p.id }}">
+          <div class="qty-row">
+            <span class="qty-lbl">Quantity:</span>
+            <div class="qty-ctrl">
+              <button type="button" class="qbtn" onclick="chQty(this,-1)">−</button>
+              <input type="number" name="qty" class="qinp" value="{{ p.min_qty }}" min="{{ p.min_qty }}" max="{{ p.stock }}">
+              <button type="button" class="qbtn" onclick="chQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="pd-btns">
+            {% if session.uid %}
+            <button type="submit" class="btn btn-p">🛒 Add to Cart</button>
+            <a href="/checkout" class="btn btn-g">⚡ Buy Now</a>
+            {% else %}
+            <a href="/login" class="btn btn-p">Login to Purchase</a>
+            {% endif %}
+          </div>
+        </form>
+        {% endif %}
+
+        <div class="del-info">📦 Delivery in <strong>{{ p.delivery_days }} business days</strong> &nbsp;|&nbsp; 🔒 100% Authentic Silk</div>
+      </div>
+    </div>
+
+    <!-- Related -->
+    {% if rel %}
+    <div style="margin-top:4rem">
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--navy);margin-bottom:2rem">You May Also Like</h2>
+      <div class="prods-grid">
+        {% for rp in rel %}
+        <div class="pcard">
+          <div class="pcard-img" style="padding:0;overflow:hidden;">
+            <img src="/static/sarees/kanjivaram_red.png" alt="{{ r.name }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">{{ rp.name }}</div>
+            <div class="pcard-price"><span class="price-now">₹{{ rp.retail_price|int }}</span></div>
+            <a href="/product/{{ rp.id }}" class="btn-add" style="display:flex;justify-content:center">View Product</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Reviews -->
+    <div style="margin-top:4rem">
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--navy);margin-bottom:1.5rem">Customer Reviews</h2>
+      {% if revs %}
+      <div class="rev-grid" style="margin-bottom:2rem">
+        {% for rv in revs %}
+        <div class="rev-card">
+          <div class="rev-top"><span class="rev-name">{{ rv.un }}</span><span class="rev-stars">{{ '⭐'*rv.rating }}</span></div>
+          <div class="rev-text">{{ rv.review }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if session.uid %}
+      <div style="background:var(--gray);border-radius:var(--r);padding:1.5rem;max-width:580px">
+        <h3 style="font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:1rem">Write a Review</h3>
+        <form method="POST" action="/review/{{ p.id }}">
+          <div class="fg">
+            <label class="fl">Rating</label>
+            <select class="fsel2" name="rating" required>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Good</option>
+              <option value="3">⭐⭐⭐ Average</option>
+              <option value="2">⭐⭐ Poor</option>
+              <option value="1">⭐ Bad</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl">Your Review</label>
+            <textarea class="fta" name="review" placeholder="Share your experience..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-p">Submit Review</button>
+        </form>
+      </div>
+      {% else %}
+      <p style="color:var(--text3)"><a href="/login" style="color:var(--blue3);font-weight:700">Login</a> to write a review.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% include '_footer.html' %}
+</body>
+</html>

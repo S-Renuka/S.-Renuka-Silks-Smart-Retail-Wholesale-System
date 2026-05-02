@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Register — S. Renuka Silks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include '_nav.html' %}
+
+<div class="form-page">
+  <div class="form-box" style="max-width:540px">
+    <h2>Create Account 🪷</h2>
+    <p class="sub">Join S. Renuka Silks — retail or wholesale</p>
+
+    <div class="type-tabs">
+      <button type="button" class="ttab on" data-t="retail" onclick="setType('retail')">🛍️ Retail Customer</button>
+      <button type="button" class="ttab" data-t="wholesale" onclick="setType('wholesale')">🏪 Wholesale Buyer</button>
+    </div>
+
+    <form method="POST" action="/register">
+      <input type="hidden" name="utype" id="utype_inp" value="retail">
+      <div class="fg-row" style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+        <div class="fg"><label class="fl">Full Name</label><input type="text" name="name" class="fi" placeholder="Your name" required></div>
+        <div class="fg"><label class="fl">Phone</label><input type="text" name="phone" class="fi" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="fg"><label class="fl">Email Address</label><input type="email" name="email" class="fi" placeholder="your@email.com" required></div>
+      <div class="fg"><label class="fl">Password</label><input type="password" name="pwd" class="fi" placeholder="Create a strong password" required></div>
+
+      <div class="wf" id="wfields">
+        <div style="background:var(--sky4);border-radius:var(--r);padding:1rem;margin-bottom:1rem;font-size:.82rem;color:var(--text2)">
+          🏪 <strong>Wholesale accounts</strong> get access to special wholesale pricing across all products.
+        </div>
+        <div class="fg"><label class="fl">Shop Name</label><input type="text" name="shop" class="fi" placeholder="Your shop name"></div>
+        <div class="fg"><label class="fl">GST Number</label><input type="text" name="gst" class="fi" placeholder="GSTIN (optional)"></div>
+      </div>
+
+      <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;margin-top:.5rem">Create Account →</button>
+    </form>
+
+    <div class="form-link">Already have an account? <a href="/login">Login here</a></div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+<script>
+function setType(t){
+  document.querySelectorAll('.ttab').forEach(b=>b.classList.remove('on'));
+  document.querySelector('[data-t="'+t+'"]').classList.add('on');
+  document.getElementById('utype_inp').value=t;
+  document.getElementById('wfields').classList.toggle('show',t==='wholesale');
+}
+</script>
+</body>
+</html>
